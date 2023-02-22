@@ -8,7 +8,7 @@
 #include <map>
 #include "CardGame.h"
 
-class BlackJack : CardGame {
+class BlackJack : public CardGame {
 private:
     Hand dealer_hand;
     int MAX_SCORE = 21;
@@ -28,6 +28,8 @@ private:
         {13, 10}
     };
 public:
+    BlackJack();
+
     // Runs required functions to play blackjack game
     void play_game() override;
 

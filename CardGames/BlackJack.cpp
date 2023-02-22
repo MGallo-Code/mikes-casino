@@ -7,6 +7,10 @@
 // ========================================
 // OVERRIDDEN FUNCTIONS
 
+BlackJack::BlackJack() {
+    this->game_name = "BlackJack";
+}
+
 void BlackJack::complete_turn() {
     // Player's turn, if player busts (player_turn returns false), skip dealer's turn
     bool player_bust = player_turn();

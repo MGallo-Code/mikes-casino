@@ -6,6 +6,9 @@
 
 #include "CardGame.h"
 
+string CardGame::get_game_name() {
+    return this->game_name;
+}
 
 // Strips whitespace from ends of the string for character input
 string trim_whitespace(string input) {

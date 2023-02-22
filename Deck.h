@@ -10,7 +10,7 @@
 
 using namespace std;
 
-struct Deck : Hand {
+struct Deck : public Hand {
 public:
     // Default constructor
     //  - Creates deck with one card for every number/suit combination

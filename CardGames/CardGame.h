@@ -11,12 +11,18 @@
 
 class CardGame {
 protected:
+    string game_name;
     Deck deck;
     Hand player_hand;
 public:
+    CardGame() = default;
+    virtual ~CardGame() = default;
+
     virtual void play_game() = 0;
 
     virtual void complete_turn() = 0;
+
+    string get_game_name();
 
     // Prompts user to see if they want to play again
     // - Returns: true if player wishes to play again
