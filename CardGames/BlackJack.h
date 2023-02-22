@@ -28,6 +28,7 @@ private:
         {13, 10}
     };
 public:
+    // Default constructor, initializes game's name
     BlackJack();
 
     // Runs required functions to play blackjack game

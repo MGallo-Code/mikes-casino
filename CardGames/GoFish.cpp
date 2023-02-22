@@ -3,3 +3,15 @@
 //
 
 #include "GoFish.h"
+
+GoFish::GoFish() {
+    this->game_name = "Go Fish!";
+}
+
+void GoFish::play_game() {
+
+}
+
+void GoFish::complete_turn() {
+
+}

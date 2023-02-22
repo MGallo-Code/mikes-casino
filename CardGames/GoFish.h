@@ -5,9 +5,17 @@
 #ifndef M2OEP_MAGALLO_GOFISH_H
 #define M2OEP_MAGALLO_GOFISH_H
 
+#include "CardGame.h"
 
-class GoFish {
+class GoFish : public CardGame {
+private:
+public:
+    // Default constructor, initializes game's name
+    GoFish();
 
+    void play_game() override;
+
+    void complete_turn() override;
 };
 
 
