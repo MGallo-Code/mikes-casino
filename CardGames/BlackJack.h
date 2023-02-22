@@ -12,6 +12,7 @@ class BlackJack : public CardGame {
 private:
     Hand dealer_hand;
     int MAX_SCORE = 21;
+    int WIN_PRIZE = 10;
 
     // Maps card number to the value that the card holds
     map<int, int> card_values {
@@ -32,7 +33,7 @@ public:
     BlackJack();
 
     // Runs required functions to play blackjack game
-    void play_game() override;
+    void play_game(int& player_winnings) override;
 
     // Runs required functions to complete a single term,
     // - i.e. player_turn, and plays for dealer
@@ -51,7 +52,8 @@ public:
 
     // Checks conditions using the user's + dealer's hand,
     // Figures out which condition is relevant, and displays game results to user
-    void evaluate_winner();
+    // Returns: True if player won
+    bool evaluate_winner();
 };
 
 

@@ -51,7 +51,7 @@ void BlackJack::dealer_turn() {
     }
 }
 
-void BlackJack::play_game() {
+void BlackJack::play_game(int& player_winnings) {
     // Display rules only when entering blackjack from the menu
     cout << endl << "=~=~=~=~=~=~=~=~=~=  How to play  =~=~=~=~=~=~=~=~=~=" << endl << endl;
     cout << "    Blackjack is a game where players try to have a hand value of 21 or close to 21, without exceeding it." << endl <<
@@ -65,6 +65,7 @@ void BlackJack::play_game() {
     do {
         // Clear hands and reset deck
         this->player_hand.clear_hand();
+        this->dealer_hand.clear_hand();
         this->deck.reset_deck();
         this->deck.shuffle_hand();
 
@@ -74,8 +75,11 @@ void BlackJack::play_game() {
 
         // Play one round of turns
         complete_turn();
-        // Evaluate winner
-        evaluate_winner();
+        // Evaluate winner, if player won: add winnings
+        if (evaluate_winner()) {
+            player_winnings += WIN_PRIZE;
+        }
+        cout << "  YOUR WINNINGS: $" << player_winnings << endl;
     }
     // Keep playing while player wants to continue
     while (play_again());
@@ -148,7 +152,8 @@ int BlackJack::calculate_score(Hand& hand) {
         return score_sum;
 }
 
-void BlackJack::evaluate_winner() {
+bool BlackJack::evaluate_winner() {
+    bool player_won = false;
     int player_score = calculate_score(player_hand);
     int dealer_score = calculate_score(dealer_hand);
     cout << endl << endl;
@@ -163,9 +168,11 @@ void BlackJack::evaluate_winner() {
     // DEALER BUST
     else if (dealer_score > MAX_SCORE) {
         cout << "DEALER BUSTED!";
+        player_won = true;
     } // HIGHER SCORE
     else if (player_score > dealer_score) {
         cout << "YOU WON!";
+        player_won = true;
     } // LOWER SCORE
     else if (player_score < dealer_score) {
         cout << "YOU LOST!";
@@ -174,4 +181,5 @@ void BlackJack::evaluate_winner() {
         cout << "ERROR! SHOULD NOT BE HERE.";
     }
     cout << endl << "Final score: " << player_score << " (YOU) - " << dealer_score << " (DEALER)" << endl << endl << endl;
+    return player_won;
 }

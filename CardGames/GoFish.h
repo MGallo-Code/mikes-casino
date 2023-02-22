@@ -13,7 +13,8 @@ public:
     // Default constructor, initializes game's name
     GoFish();
 
-    void play_game() override;
+    // Returns true if player wins
+    void play_game(int& player_winnings) override;
 
     void complete_turn() override;
 };

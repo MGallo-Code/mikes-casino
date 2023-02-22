@@ -18,7 +18,7 @@ public:
     CardGame() = default;
     virtual ~CardGame() = default;
 
-    virtual void play_game() = 0;
+    virtual void play_game(int& player_winnings) = 0;
 
     virtual void complete_turn() = 0;
 
