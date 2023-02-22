@@ -1,0 +1,35 @@
+//
+// Created by Michael Gallo on 1/23/23.
+//
+
+#ifndef M1OP_MAGALLO_GAME_H
+#define M1OP_MAGALLO_GAME_H
+
+#include <iostream>
+#include <iomanip>
+#include "../Deck.h"
+
+class CardGame {
+protected:
+    Deck deck;
+    Hand player_hand;
+public:
+    virtual void play_game() = 0;
+
+    virtual void complete_turn() = 0;
+
+    // Prompts user to see if they want to play again
+    // - Returns: true if player wishes to play again
+    static bool play_again();
+
+    // Get character input from user
+    // - prompt: String prompt that is shown as directions for the input
+    // - valid_choices: vector<char> containing all acceptable character inputs.
+    //     - If char ' ' is in valid_choices, return (or whitespace) will be accepted
+    // - Return: Returns validated char input
+    //     - If user input is whitespace or return, program will return ' '
+    static char get_char_input(const string& prompt, vector<char> valid_choices);
+};
+
+
+#endif //M1OP_MAGALLO_GAME_H
