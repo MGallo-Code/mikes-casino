@@ -1,5 +1,7 @@
 #include <iostream>
 #include <vector>
+#include <fstream>
+#include <map>
 #include "CardGames/CardGame.h"
 #include "CardGames/BlackJack.h"
 #include "CardGames/GoFish.h"
@@ -9,11 +11,11 @@ using namespace std;
 
 const char CHAR_INT_BEGIN = '0';
 const char EXIT_CHOICE = '0';
-const string WINNINGS_FILE_PATH = "";
+const string WINNINGS_FILE_PATH = "../user_dat.txt";
 
 void start_menu();
-int load_player_winnings();
-void save_player_winnings();
+map<string, int> load_player_winnings();
+void save_player_winnings(map<string, int> users);
 
 int main() {
     start_menu();
@@ -21,18 +23,51 @@ int main() {
     return 0;
 }
 
-int load_player_winnings() {
-    return 600;
+map<string, int> load_player_winnings() {
+    // Open file
+    ifstream in_file(WINNINGS_FILE_PATH);
+
+    // Initialize users map
+    map<string, int> users;
+
+    // If file isn't open
+    if (!in_file.is_open()) {
+        cout << "Failed to open input file!" << endl;
+        return users;
+    }
+
+    string username;
+    int winnings;
+    // Read user information into map
+    while (in_file >> username >> winnings) {
+        users[username] = winnings;
+    }
+
+    // Close file stream
+    in_file.close();
+    return users;
 }
 
-void save_player_winnings() {
-    return;
+void save_player_winnings(map<string, int> users) {
+    // Open file for writing
+    ofstream out_file(WINNINGS_FILE_PATH);
+
+    // If file isn't open return
+    if (!out_file.is_open()) {
+        cout << "Failed to open output file!" << endl;
+        return;
+    }
+
+    for (auto user_data : users) {
+        out_file << user_data.first << " " << user_data.second << endl;
+    }
 }
 
 // Starts internal loop that lets user choose a game to play until they would like to quit.
 void start_menu() {
     // Load user's saved winnings
-    int player_winnings = load_player_winnings();
+    map<string, int> users = load_player_winnings();
+    int& player_winnings = users["moses"];
 
     // Create list of available games
     vector<unique_ptr<CardGame>> card_games;
@@ -73,7 +108,7 @@ void start_menu() {
         }
 
         // SAVE WINNINGS
-        save_player_winnings();
+        save_player_winnings(users);
     }
     // Leave message
     cout << endl << "=~=~=  Thanks for playing!  =~=~=" << endl;

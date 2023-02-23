@@ -84,6 +84,7 @@ bool operator <(const Card& lhCard, const Card& rhCard) {
         if (lhCard.number < rhCard.number) {
             return true;
         }
+        return false;
     }
 }
 
