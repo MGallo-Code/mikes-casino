@@ -13,7 +13,7 @@ using namespace std;
 const string NEW_USER = "Create New User";
 const string EXIT_USER = "";
 const char CHAR_INT_BEGIN = '0';
-const char EXIT_CHOICE = '0';
+const int EXIT_CHOICE = 0;
 const string WINNINGS_FILE_PATH = "../user_dat.txt";
 
 void start_menu();
@@ -44,9 +44,9 @@ string choose_user(map<string, int>& users) {
     for (int i = 1; i < usernames.size(); ++i) {
         cout << "        " << to_string(i) << " - " << usernames.at(i) << endl;
     }
-    cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
+    cout << "        " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
     // Get user's input between range of valid options
-    int user_choice = InputHandler::get_int_input("Choose your user!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), usernames.size() - 1);
+    int user_choice = InputHandler::get_int_input("Choose your user!", EXIT_CHOICE, usernames.size() - 1);
     // If user wants to create new user
     if (usernames.at(user_choice) == NEW_USER) {
         string selected_user = create_new_user(users);
@@ -127,10 +127,10 @@ void start_menu() {
             cout << "        " << to_string(i) << " - " << card_games.at(i - 1)->get_game_name()
                  << endl;
         }
-        cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
+        cout << "        " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
 
         // Get user's input between range of valid options
-        choice = InputHandler::get_int_input("Choose a game!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), card_games.size());
+        choice = InputHandler::get_int_input("Choose a game!", EXIT_CHOICE, card_games.size());
         // Call overridden play_game method depending on game choice
         if (choice != EXIT_CHOICE) {
             // SUBTRACT 1 because game 1 is really game 0
