@@ -3,7 +3,7 @@
 //
 
 #include "BlackJack.h"
-#include "../InputHandler.h"
+#include "../Utilities/InputHandler.h"
 
 // ========================================
 // OVERRIDDEN FUNCTIONS

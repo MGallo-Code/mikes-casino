@@ -5,7 +5,7 @@
 #include <iostream>
 #include <sstream>
 #include "CardGame.h"
-#include "../InputHandler.h"
+#include "../Utilities/InputHandler.h"
 
 string CardGame::get_game_name() {
     return this->game_name;

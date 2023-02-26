@@ -9,6 +9,7 @@
 
 class GoFish : public CardGame {
 private:
+    Hand computerHand;
 public:
     // Default constructor, initializes game's name
     GoFish();

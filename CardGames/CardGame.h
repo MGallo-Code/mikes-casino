@@ -5,7 +5,7 @@
 #ifndef M1OP_MAGALLO_GAME_H
 #define M1OP_MAGALLO_GAME_H
 
-#include "../Deck.h"
+#include "../Cards/Deck.h"
 
 class CardGame {
 protected:

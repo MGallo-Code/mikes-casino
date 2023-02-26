@@ -5,8 +5,8 @@
 #include "CardGames/CardGame.h"
 #include "CardGames/BlackJack.h"
 #include "CardGames/GoFish.h"
-#include "Card.h"
-#include "InputHandler.h"
+#include "Cards/Card.h"
+#include "Utilities/InputHandler.h"
 
 using namespace std;
 
@@ -14,13 +14,10 @@ const string NEW_USER = "Create New User";
 const string EXIT_USER = "";
 const char CHAR_INT_BEGIN = '0';
 const int EXIT_CHOICE = 0;
-const string WINNINGS_FILE_PATH = "../user_dat.txt";
 
 void start_menu();
 string choose_user(map<string, int>& users);
 string create_new_user(map<string, int>& users);
-map<string, int> load_player_winnings();
-void save_player_winnings(map<string, int> users);
 
 int main() {
     start_menu();
