@@ -106,6 +106,8 @@ void start_menu() {
     string current_user = choose_user(users);
     // If user selected "EXIT" option
     if (current_user.empty()) {
+        // Leave message
+        cout << endl << "=~=~=  Thanks for playing!  =~=~=" << endl;
         return;
     }
     int& player_winnings = users[current_user];

@@ -3,6 +3,7 @@
 //
 
 #include <algorithm>
+#include <sstream>
 #include "InputHandler.h"
 
 char InputHandler::get_char_input(const string& prompt, vector<char> valid_choices) {
