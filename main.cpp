@@ -26,13 +26,23 @@ int main() {
 string choose_user(map<string, int> users) {
     cout << endl << "=~=~=~=~=  Welcome to Mike's Casino!  =~=~=~=~=" << endl << endl;
     cout << "    Choose a user!" << endl;
-    // START AT 1 because we don't want to display EXIT choice in the for loop
-    int iter = 1;
+    // Create temporary vector to save usernames to an index
+    vector<string> usernames;
+    // Populate vector with usernames
+    // (Add exit choice as first username)
+    usernames.push_back("");
     for (auto user : users) {
-        cout << "        " << to_string(iter) << " - " << user.first << endl;
+        usernames.push_back(user.first);
+    }
+    // START AT 1 because we don't want to display EXIT choice in the for loop
+    for (int i = 1; i < usernames.size(); ++i) {
+        cout << "        " << to_string(i) << " - " << usernames.at(i) << endl;
     }
     cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
-
+    // Get user's input between range of valid options
+    int user_choice = CardGame::get_int_input("Choose your user!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), users.size());
+    // Return username
+    return usernames.at(user_choice);
 }
 
 map<string, int> load_player_winnings() {
@@ -80,7 +90,11 @@ void start_menu() {
     // Load user's saved winnings
     map<string, int> users = load_player_winnings();
     string current_user = choose_user(users);
-    int& player_winnings = users["moses"];
+    // If user selected "EXIT" option
+    if (current_user.empty()) {
+        return;
+    }
+    int& player_winnings = users[current_user];
 
     // Create list of available games
     vector<unique_ptr<CardGame>> card_games;
