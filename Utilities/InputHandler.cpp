@@ -28,10 +28,10 @@ char InputHandler::get_char_input(const string& prompt, vector<char> valid_choic
         else if (input.length() > 1) {
             cout << "Invalid input. " << prompt;
         } // If input is not one of given selections
-        else if (0 == std::count(valid_choices.begin(), valid_choices.end(), tolower(input.at(0)))) {
+        else if (0 == std::count(valid_choices.begin(), valid_choices.end(), tolower(input[0]))) {
             cout << "Invalid input. " << prompt;
         } else {
-            return tolower(input.at(0));
+            return tolower(input[0]);
         }
     }
 }
@@ -88,10 +88,10 @@ string InputHandler::get_new_username(vector<string>& existing_usernames) {
 
 // Strips whitespace from ends of the string for character input
 string InputHandler::trim_whitespace(string input) {
-    while (input.length() > 0 && isspace(input.at(0))) {
+    while (input.length() > 0 && isspace(input[0])) {
         input = input.substr(1, input.length() - 1);
     }
-    while (input.length() > 0 && isspace(input.at(input.length() - 1))) {
+    while (input.length() > 0 && isspace(input[input.length() - 1])) {
         input = input.substr(0, input.length() - 1);
     }
     return input;
@@ -101,7 +101,7 @@ string InputHandler::trim_whitespace(string input) {
 bool InputHandler::has_content(string input) {
     // If a non-space is found, there is content
     for (int x = 0; x < input.length(); x++) {
-        if (!isspace(input.at(x))) {
+        if (!isspace(input[x])) {
             return true;
         }
     }
@@ -111,7 +111,7 @@ bool InputHandler::has_content(string input) {
 // Checks to see if there are spaces in the string
 bool InputHandler::has_space(string input) {
     for (int x = 0; x < input.length(); x++) {
-        if (isspace(input.at(x))) {
+        if (isspace(input[x])) {
             return true;
         }
     }
@@ -122,7 +122,7 @@ bool InputHandler::has_space(string input) {
 bool InputHandler::has_only_numeric(string input) {
     for (int x = 0; x < input.length(); ++x) {
         // If character is of the alphabet
-        if (isalpha(input.at(x))) {
+        if (isalpha(input[x])) {
             return false;
         }
     }

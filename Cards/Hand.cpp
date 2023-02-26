@@ -28,8 +28,8 @@ void Hand::display_hand() {
     }
     cout << endl;
     for (int i = 0; i < num_cards; i++) {
-        cout << "    | " << left << setw(2) << this->cards.at(i).get_formatted_num();
-        cout << right << "   " << this->cards.at(i).get_formatted_suit() << " |";
+        cout << "    | " << left << setw(2) << this->cards[i].get_formatted_num();
+        cout << right << "   " << this->cards[i].get_formatted_suit() << " |";
     }
     cout << endl;
     for (int i = 0; i < num_cards; i++) {
@@ -45,8 +45,8 @@ void Hand::display_hand() {
     }
     cout << endl;
     for (int i = 0; i < num_cards; i++) {
-        cout << setfill('_') << "    |_" << left << this->cards.at(i).get_formatted_suit() << "___";
-        cout << right << setw(2) << this->cards.at(i).get_formatted_num() << "_|" << setfill(' ');
+        cout << setfill('_') << "    |_" << left << this->cards[i].get_formatted_suit() << "___";
+        cout << right << setw(2) << this->cards[i].get_formatted_num() << "_|" << setfill(' ');
     }
     cout << endl;
 }
@@ -67,7 +67,7 @@ int Hand::get_num_cards() {
 
 Card Hand::pop_card() {
     // Get card at front
-    Card drawn_card = cards.at(0);
+    Card drawn_card = cards[0];
     // Remove card from front
     cards.erase(cards.begin());
     return drawn_card;

@@ -62,11 +62,11 @@ string Card::get_formatted_num() const {
     if (card_numbers.find(this->number) == card_numbers.end()) {
         return to_string(this->number);
     }
-    return card_numbers.at(this->number);
+    return card_numbers[this->number);
 }
 
 string Card::get_formatted_suit() const {
-    return card_suits.at(this->suit);
+    return card_suits[this->suit];
 }
 
 bool operator <(const Card& lhCard, const Card& rhCard) {
@@ -81,7 +81,7 @@ bool operator <(const Card& lhCard, const Card& rhCard) {
         int lhCardNum = (lhCard.number == 1) ? 14 : lhCard.number;
         int rhCardNum = (rhCard.number == 1) ? 14 : rhCard.number;
         // Compare number
-        if (lhCard.number < rhCard.number) {
+        if (lhCardNum < rhCardNum) {
             return true;
         }
         return false;

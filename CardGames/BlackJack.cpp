@@ -140,11 +140,11 @@ int BlackJack::calculate_score(Hand& hand) {
         // Loop through each card, adding their values to sum
         for (int i = 0; i < cards.size(); ++i) {
             // Get value based on number of card
-            int card_val = card_values.at(cards.at(i).get_card_number());
+            int card_val = card_values[cards[i].get_card_number()];
             // Add value to sum
             score_sum += card_val;
             // If card is an ace, increase ace counter
-            if (cards.at(i).get_card_number() == 1) {
+            if (cards[i].get_card_number() == 1) {
                 ++aces_in_hand;
             }
         }

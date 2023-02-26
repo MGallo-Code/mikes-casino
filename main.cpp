@@ -38,20 +38,20 @@ string choose_user(map<string, int>& users) {
     }
     // START AT 1 because we don't want to display EXIT choice in the for loop
     for (int i = 1; i < usernames.size(); ++i) {
-        cout << "        " << to_string(i) << " - " << usernames.at(i) << endl;
+        cout << "        " << to_string(i) << " - " << usernames[i] << endl;
     }
     cout << "        " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
     // Get user's input between range of valid options
     int user_choice = InputHandler::get_int_input("Choose your user!", EXIT_CHOICE, usernames.size() - 1);
     // If user wants to create new user
-    if (usernames.at(user_choice) == NEW_USER) {
+    if (usernames[user_choice] == NEW_USER) {
         string selected_user = InputHandler::get_new_username(usernames);
         users[selected_user] = 50;
         IOHandler::save_users(users);
         return selected_user;
     }
     // Return username
-    return usernames.at(user_choice);
+    return usernames[user_choice];
 }
 
 // Starts internal loop that lets user choose a game to play until they would like to quit.
@@ -81,7 +81,7 @@ void start_menu() {
         cout << "    Choose a game!" << endl;
         // START AT 1 because we don't want to display EXIT choice in the for loop
         for (int i = 1; i <= card_games.size(); ++i) {
-            cout << "        " << to_string(i) << " - " << card_games.at(i - 1)->get_game_name()
+            cout << "        " << to_string(i) << " - " << card_games[i - 1]->get_game_name()
                  << endl;
         }
         cout << "        " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
@@ -91,7 +91,7 @@ void start_menu() {
         // Call overridden play_game method depending on game choice
         if (choice != EXIT_CHOICE) {
             // SUBTRACT 1 because game 1 is really game 0
-            card_games.at(choice - 1)->play_game(users, current_user);
+            card_games[choice - 1]->play_game(users, current_user);
         }
     }
     // Leave message
