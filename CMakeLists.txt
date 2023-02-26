@@ -3,4 +3,4 @@ project(M2OEP_magallo)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_executable(M2OP_magallo main.cpp Card.cpp Deck.cpp CardGames/BlackJack.cpp CardGames/CardGame.cpp Hand.cpp CardGames/GoFish.cpp)
+add_executable(M2OP_magallo main.cpp Card.cpp Deck.cpp CardGames/BlackJack.cpp CardGames/CardGame.cpp Hand.cpp CardGames/GoFish.cpp InputHandler.cpp)

@@ -6,14 +6,19 @@
 #include "CardGames/BlackJack.h"
 #include "CardGames/GoFish.h"
 #include "Card.h"
+#include "InputHandler.h"
 
 using namespace std;
 
+const string NEW_USER = "Create New User";
+const string EXIT_USER = "";
 const char CHAR_INT_BEGIN = '0';
 const char EXIT_CHOICE = '0';
 const string WINNINGS_FILE_PATH = "../user_dat.txt";
 
 void start_menu();
+string choose_user(map<string, int>& users);
+string create_new_user(map<string, int>& users);
 map<string, int> load_player_winnings();
 void save_player_winnings(map<string, int> users);
 
@@ -23,14 +28,15 @@ int main() {
     return 0;
 }
 
-string choose_user(map<string, int> users) {
+string choose_user(map<string, int>& users) {
     cout << endl << "=~=~=~=~=  Welcome to Mike's Casino!  =~=~=~=~=" << endl << endl;
     cout << "    Choose a user!" << endl;
     // Create temporary vector to save usernames to an index
     vector<string> usernames;
     // Populate vector with usernames
     // (Add exit choice as first username)
-    usernames.push_back("");
+    usernames.push_back(EXIT_USER);
+    usernames.push_back(NEW_USER);
     for (auto user : users) {
         usernames.push_back(user.first);
     }
@@ -40,9 +46,17 @@ string choose_user(map<string, int> users) {
     }
     cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
     // Get user's input between range of valid options
-    int user_choice = CardGame::get_int_input("Choose your user!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), users.size());
+    int user_choice = InputHandler::get_int_input("Choose your user!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), usernames.size() - 1);
+    // If user wants to create new user
+    if (usernames.at(user_choice) == NEW_USER) {
+        string selected_user = create_new_user(users);
+    }
     // Return username
     return usernames.at(user_choice);
+}
+
+string create_new_user(map<string, int>& users) {
+
 }
 
 map<string, int> load_player_winnings() {
@@ -116,7 +130,7 @@ void start_menu() {
         cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
 
         // Get user's input between range of valid options
-        choice = CardGame::get_int_input("Choose a game!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), card_games.size());
+        choice = InputHandler::get_int_input("Choose a game!", static_cast<int>(EXIT_CHOICE - CHAR_INT_BEGIN), card_games.size());
         // Call overridden play_game method depending on game choice
         if (choice != EXIT_CHOICE) {
             // SUBTRACT 1 because game 1 is really game 0

@@ -3,6 +3,7 @@
 //
 
 #include "BlackJack.h"
+#include "../InputHandler.h"
 
 // ========================================
 // OVERRIDDEN FUNCTIONS
@@ -22,7 +23,7 @@ void BlackJack::complete_turn() {
         cout << endl << "=~=~=  DEALER'S HAND  =~=~=" << endl;
         dealer_hand.display_hand();
         cout << endl << "Score: " << calculate_score(dealer_hand) << endl;
-        get_char_input("Press enter to continue: ", vector<char>{' '});
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
     } // If player didn't bust, dealer takes turn
     else {
         dealer_turn();
@@ -37,7 +38,7 @@ void BlackJack::dealer_turn() {
     cout << endl << "=~=~=  DEALER'S HAND  =~=~=" << endl;
     dealer_hand.display_hand();
     cout << endl << "Score: " << dealer_score << endl;
-    get_char_input("Press enter to continue: ", vector<char>{' '});
+    InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
     // Draw one card while score is less than player score AND score is less than max score
     while (dealer_score < player_score && dealer_score < MAX_SCORE) {
         // Draw new card and update score
@@ -47,7 +48,7 @@ void BlackJack::dealer_turn() {
         cout << endl << "=~=~=  DEALER'S HAND  =~=~=" << endl;
         dealer_hand.display_hand();
         cout << endl << "Score: " << dealer_score << endl;
-        get_char_input("Press enter to continue: ", vector<char>{' '});
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
     }
 }
 
@@ -61,7 +62,7 @@ void BlackJack::play_game(int& player_winnings) {
     cout << endl << "=~=~=~=~=~=~=~=~=~=  How do I win?  =~=~=~=~=~=~=~=~=~=" << endl << endl;
     cout << "    The player with the highest hand value under 21 wins." << endl << endl;
     cout << "=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=" << endl;
-    get_char_input("Press enter to continue: ", vector<char>{' '});
+    InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
     // Run game
     do {
         // Clear hands and reset deck
@@ -93,7 +94,7 @@ bool BlackJack::player_turn() {
     cout << endl << "Score: " << calculate_score(player_hand) << endl;
     while (true) {
         // Return if player wants to end turn
-        bool end_turn = ' ' == get_char_input("Type 'h' to draw another card, or enter to end your turn: ", vector<char>{'h', ' '});
+        bool end_turn = ' ' == InputHandler::get_char_input("Type 'h' to draw another card, or enter to end your turn: ", vector<char>{'h', ' '});
         if (end_turn) {
             return false;
         }
@@ -112,7 +113,7 @@ bool BlackJack::player_turn() {
             player_hand.display_hand();
             cout << endl << "Score: " << calculate_score(player_hand) << endl;
             cout << "You got 21! ";
-            get_char_input("Press enter to end your turn: ", vector<char>{' '});
+            InputHandler::get_char_input("Press enter to end your turn: ", vector<char>{' '});
             return false;
         } // If player gets over 21, finish turn busting
         else if (player_score > MAX_SCORE) {
@@ -121,7 +122,7 @@ bool BlackJack::player_turn() {
             player_hand.display_hand();
             cout << endl << "Score: " << calculate_score(player_hand) << endl;
             cout << "You BUSTED! ";
-            get_char_input("Press enter to end your turn: ", vector<char>{' '});
+            InputHandler::get_char_input("Press enter to end your turn: ", vector<char>{' '});
             return true;
         }
     }
