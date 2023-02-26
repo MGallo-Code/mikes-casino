@@ -56,7 +56,8 @@ void BlackJack::play_game(int& player_winnings) {
     cout << endl << "=~=~=~=~=~=~=~=~=~=  How to play  =~=~=~=~=~=~=~=~=~=" << endl << endl;
     cout << "    Blackjack is a game where players try to have a hand value of 21 or close to 21, without exceeding it." << endl <<
             "    You will compete against the dealer and try to beat the dealer's hand value." << endl <<
-            "    Each player will receive 2 cards and can choose to hit for more or stand with their current hand." << endl;
+            "    Each player will receive 2 cards and can choose to hit for more or stand with their current hand." << endl <<
+            "    The winner will receive $" << WIN_PRIZE << "!" << endl;
     cout << endl << "=~=~=~=~=~=~=~=~=~=  How do I win?  =~=~=~=~=~=~=~=~=~=" << endl << endl;
     cout << "    The player with the highest hand value under 21 wins." << endl << endl;
     cout << "=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=" << endl;

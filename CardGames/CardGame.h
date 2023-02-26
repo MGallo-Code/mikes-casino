@@ -35,6 +35,13 @@ public:
     // - Return: Returns validated char input
     //     - If user input is whitespace or return, program will return ' '
     static char get_char_input(const string& prompt, vector<char> valid_choices);
+
+    // Get integer input from user
+    // - prompt: String prompt that is shown as directions for the input
+    // - min: minimum accepted int
+    // - max: maximum accepted int
+    // - Return: Returns validated integer input
+    static int get_int_input(string prompt, int min, int max);
 };
 
 
