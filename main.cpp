@@ -7,17 +7,16 @@
 #include "CardGames/GoFish.h"
 #include "Cards/Card.h"
 #include "Utilities/InputHandler.h"
+#include "Utilities/IOHandler.h"
 
 using namespace std;
 
 const string NEW_USER = "Create New User";
 const string EXIT_USER = "";
-const char CHAR_INT_BEGIN = '0';
 const int EXIT_CHOICE = 0;
 
 void start_menu();
 string choose_user(map<string, int>& users);
-string create_new_user(map<string, int>& users);
 
 int main() {
     start_menu();
@@ -48,57 +47,17 @@ string choose_user(map<string, int>& users) {
     if (usernames.at(user_choice) == NEW_USER) {
         string selected_user = InputHandler::get_new_username(usernames);
         users[selected_user] = 50;
-        save_player_winnings(users);
+        IOHandler::save_users(users);
         return selected_user;
     }
     // Return username
     return usernames.at(user_choice);
 }
 
-map<string, int> load_player_winnings() {
-    // Open file
-    ifstream in_file(WINNINGS_FILE_PATH);
-
-    // Initialize users map
-    map<string, int> users;
-
-    // If file isn't open
-    if (!in_file.is_open()) {
-        cout << "Failed to open input file!" << endl;
-        return users;
-    }
-
-    string username;
-    int winnings;
-    // Read user information into map
-    while (in_file >> username >> winnings) {
-        users[username] = winnings;
-    }
-
-    // Close file stream
-    in_file.close();
-    return users;
-}
-
-void save_player_winnings(map<string, int> users) {
-    // Open file for writing
-    ofstream out_file(WINNINGS_FILE_PATH);
-
-    // If file isn't open return
-    if (!out_file.is_open()) {
-        cout << "Failed to open output file!" << endl;
-        return;
-    }
-
-    for (auto user_data : users) {
-        out_file << user_data.first << " " << user_data.second << endl;
-    }
-}
-
 // Starts internal loop that lets user choose a game to play until they would like to quit.
 void start_menu() {
     // Load user's saved winnings
-    map<string, int> users = load_player_winnings();
+    map<string, int> users = IOHandler::load_users();
     string current_user = choose_user(users);
     // If user selected "EXIT" option
     if (current_user.empty()) {
@@ -106,7 +65,6 @@ void start_menu() {
         cout << endl << "=~=~=  Thanks for playing!  =~=~=" << endl;
         return;
     }
-    int& player_winnings = users[current_user];
 
     // Create list of available games
     vector<unique_ptr<CardGame>> card_games;
@@ -114,12 +72,12 @@ void start_menu() {
     card_games.push_back(make_unique<BlackJack>());
     card_games.push_back(make_unique<GoFish>());
 
-    char choice = -1;
+    int choice = -1;
     while (choice != EXIT_CHOICE) {
         // Display menu
         cout << endl << "=~=~=~=~=  Main Menu  =~=~=~=~=" << endl << endl;
         cout << " LOGGED IN AS: " << current_user << endl;
-        cout << "  YOUR WINNINGS: $" << to_string(player_winnings) << endl;
+        cout << "  YOUR WINNINGS: $" << to_string(users[current_user]) << endl;
         cout << "    Choose a game!" << endl;
         // START AT 1 because we don't want to display EXIT choice in the for loop
         for (int i = 1; i <= card_games.size(); ++i) {
@@ -133,11 +91,8 @@ void start_menu() {
         // Call overridden play_game method depending on game choice
         if (choice != EXIT_CHOICE) {
             // SUBTRACT 1 because game 1 is really game 0
-            card_games.at(choice - 1)->play_game(player_winnings);
+            card_games.at(choice - 1)->play_game(users, current_user);
         }
-
-        // SAVE WINNINGS
-        save_player_winnings(users);
     }
     // Leave message
     cout << endl << "=~=~=  Thanks for playing!  =~=~=" << endl;

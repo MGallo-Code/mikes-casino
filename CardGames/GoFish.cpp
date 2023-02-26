@@ -8,7 +8,7 @@ GoFish::GoFish() {
     this->game_name = "Go Fish!";
 }
 
-void GoFish::play_game(int& player_winnings) {
+void GoFish::play_game(map<string, int>& users, string& current_user) {
 
 }
 

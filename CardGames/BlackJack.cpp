@@ -4,6 +4,7 @@
 
 #include "BlackJack.h"
 #include "../Utilities/InputHandler.h"
+#include "../Utilities/IOHandler.h"
 
 // ========================================
 // OVERRIDDEN FUNCTIONS
@@ -52,7 +53,7 @@ void BlackJack::dealer_turn() {
     }
 }
 
-void BlackJack::play_game(int& player_winnings) {
+void BlackJack::play_game(map<string, int>& users, string& current_user) {
     // Display rules only when entering blackjack from the menu
     cout << endl << "=~=~=~=~=~=~=~=~=~=  How to play  =~=~=~=~=~=~=~=~=~=" << endl << endl;
     cout << "    Blackjack is a game where players try to have a hand value of 21 or close to 21, without exceeding it." << endl <<
@@ -79,9 +80,10 @@ void BlackJack::play_game(int& player_winnings) {
         complete_turn();
         // Evaluate winner, if player won: add winnings
         if (evaluate_winner()) {
-            player_winnings += WIN_PRIZE;
+            users[current_user] += WIN_PRIZE;
+            IOHandler::save_users(users);
         }
-        cout << "  YOUR WINNINGS: $" << player_winnings << endl;
+        cout << "  YOUR WINNINGS: $" << users[current_user] << endl;
     }
     // Keep playing while player wants to continue
     while (play_again());

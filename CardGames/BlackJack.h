@@ -33,7 +33,9 @@ public:
     BlackJack();
 
     // Runs required functions to play blackjack game
-    void play_game(int& player_winnings) override;
+    // users: Map containing each user's username + winnings
+    // current_user: string representing map key to user
+    void play_game(map<string, int>& users, string& current_user) override;
 
     // Runs required functions to complete a single term,
     // - i.e. player_turn, and plays for dealer

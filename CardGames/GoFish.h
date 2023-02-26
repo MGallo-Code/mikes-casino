@@ -14,8 +14,10 @@ public:
     // Default constructor, initializes game's name
     GoFish();
 
-    // Returns true if player wins
-    void play_game(int& player_winnings) override;
+    // Runs required functions to play Go Fish game
+    // users: Map containing each user's username + winnings
+    // current_user: string representing map key to user
+    void play_game(map<string, int>& users, string& current_user) override;
 
     void complete_turn() override;
 };
