@@ -27,6 +27,16 @@ public:
     // - Return: Returns validated integer input
     static int get_int_input(string prompt, int min, int max);
 
+    // Get integer input from user
+    // - prompt: String prompt that is shown as directions for the input
+    // - min: minimum accepted int
+    // - max: maximum accepted int
+    // - Return: Returns validated integer input
+    static string get_new_username(vector<string>& existing_usernames);
+
+    // Checks to make sure string isn't just spaces
+    static bool has_content(string input);
+
     // Checks to see if there are spaces in the string
     static bool has_space(string input);
 

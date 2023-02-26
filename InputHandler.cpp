@@ -67,6 +67,25 @@ int InputHandler::get_int_input(string prompt, int min, int max) {
     }
 }
 
+string InputHandler::get_new_username(vector<string>& existing_usernames) {
+    string input;
+    string prompt = "Enter a single-word username: ";
+    cout << prompt;
+    while (true) {
+        getline(cin, input);
+        input = trim_whitespace(input);
+        if (!has_content(input)) {
+            cout << "No input. " << prompt;
+        } else if (has_space(input)) {
+            cout << "Invalid input. " << prompt;
+        } else if (std::find(existing_usernames.begin(), existing_usernames.end(), input) != existing_usernames.end()) {
+            cout << "Username already taken. " << prompt;
+        } else {
+            return input;
+        }
+    }
+}
+
 // Strips whitespace from ends of the string for character input
 string InputHandler::trim_whitespace(string input) {
     while (input.length() > 0 && isspace(input.at(0))) {
@@ -76,6 +95,17 @@ string InputHandler::trim_whitespace(string input) {
         input = input.substr(0, input.length() - 1);
     }
     return input;
+}
+
+// Checks to make sure string isn't just spaces
+bool InputHandler::has_content(string input) {
+    // If a non-space is found, there is content
+    for (int x = 0; x < input.length(); x++) {
+        if (!isspace(input.at(x))) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // Checks to see if there are spaces in the string

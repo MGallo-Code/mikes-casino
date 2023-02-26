@@ -49,14 +49,13 @@ string choose_user(map<string, int>& users) {
     int user_choice = InputHandler::get_int_input("Choose your user!", EXIT_CHOICE, usernames.size() - 1);
     // If user wants to create new user
     if (usernames.at(user_choice) == NEW_USER) {
-        string selected_user = create_new_user(users);
+        string selected_user = InputHandler::get_new_username(usernames);
+        users[selected_user] = 50;
+        save_player_winnings(users);
+        return selected_user;
     }
     // Return username
     return usernames.at(user_choice);
-}
-
-string create_new_user(map<string, int>& users) {
-
 }
 
 map<string, int> load_player_winnings() {
@@ -122,6 +121,7 @@ void start_menu() {
     while (choice != EXIT_CHOICE) {
         // Display menu
         cout << endl << "=~=~=~=~=  Main Menu  =~=~=~=~=" << endl << endl;
+        cout << " LOGGED IN AS: " << current_user << endl;
         cout << "  YOUR WINNINGS: $" << to_string(player_winnings) << endl;
         cout << "    Choose a game!" << endl;
         // START AT 1 because we don't want to display EXIT choice in the for loop
