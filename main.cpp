@@ -33,9 +33,6 @@ string choose_user(map<string, int> users) {
     }
     cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
 
-    user_choice = CardGame::get_char_input("Choose a game! (" + string(1, EXIT_CHOICE) + "-" +
-                                      string(1, valid_choices.at(valid_choices.size() - 1)) + "): ", valid_choices);
-
 }
 
 map<string, int> load_player_winnings() {
