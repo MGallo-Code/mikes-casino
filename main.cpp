@@ -23,6 +23,21 @@ int main() {
     return 0;
 }
 
+string choose_user(map<string, int> users) {
+    cout << endl << "=~=~=~=~=  Welcome to Mike's Casino!  =~=~=~=~=" << endl << endl;
+    cout << "    Choose a user!" << endl;
+    // START AT 1 because we don't want to display EXIT choice in the for loop
+    int iter = 1;
+    for (auto user : users) {
+        cout << "        " << to_string(iter) << " - " << user.first << endl;
+    }
+    cout << "        " << string(1, EXIT_CHOICE) << " - Exit!" << endl << endl;
+
+    user_choice = CardGame::get_char_input("Choose a game! (" + string(1, EXIT_CHOICE) + "-" +
+                                      string(1, valid_choices.at(valid_choices.size() - 1)) + "): ", valid_choices);
+
+}
+
 map<string, int> load_player_winnings() {
     // Open file
     ifstream in_file(WINNINGS_FILE_PATH);
@@ -67,6 +82,7 @@ void save_player_winnings(map<string, int> users) {
 void start_menu() {
     // Load user's saved winnings
     map<string, int> users = load_player_winnings();
+    string current_user = choose_user(users);
     int& player_winnings = users["moses"];
 
     // Create list of available games
@@ -87,7 +103,7 @@ void start_menu() {
     char choice = -1;
     while (choice != EXIT_CHOICE) {
         // Display menu
-        cout << endl << "=~=~=~=~=  Welcome to Mike's Casino!  =~=~=~=~=" << endl << endl;
+        cout << endl << "=~=~=~=~=  Main Menu  =~=~=~=~=" << endl << endl;
         cout << "  YOUR WINNINGS: $" << to_string(player_winnings) << endl;
         cout << "    Choose a game!" << endl;
         // START AT 1 because we don't want to display EXIT choice in the for loop
