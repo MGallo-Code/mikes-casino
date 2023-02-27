@@ -60,8 +60,8 @@ void BlackJack::play_game(map<string, int>& users, string& current_user) {
             "    You will compete against the dealer and try to beat the dealer's hand value." << endl <<
             "    Each player will receive 2 cards and can choose to hit for more or stand with their current hand." << endl <<
             "    The winner will receive $" << WIN_PRIZE << "!" << endl;
-    cout << endl << "=~=~=~=~=~=~=~=~=~=  How do I win?  =~=~=~=~=~=~=~=~=~=" << endl << endl;
-    cout << "    The player with the highest hand value under 21 wins." << endl << endl;
+    cout << endl << "    How do I win?" << endl;
+    cout << "      The player with the highest hand value under 21 wins." << endl << endl;
     cout << "=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=" << endl;
     InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
     // Run game

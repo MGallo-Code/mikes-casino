@@ -13,8 +13,10 @@ string CardGame::get_game_name() {
 }
 
 int CardGame::get_user_bet(map<string, int>& users, const string& current_user) {
-    cout << "=~=~=~=  Your Winnings  =~=~=~=" << endl << endl;
-    cout << "    " << current_user << ": $" << users[current_user] << endl << endl;
+    cout << endl << "=~=~=~=~=~=~=~=~=  Enter Your Bet!  =~=~=~=~=~=~=~=~=" << endl << endl;
+    cout << "    If you win, will receive back the money you bet x2!" << endl;
+    cout << "      You currently have: $" << users[current_user] << endl << endl;
+    cout << "=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=" << endl;
     return InputHandler::get_int_input("How much would you like to bet?", 10, users[current_user]);
 }
 
@@ -22,7 +24,7 @@ void CardGame::update_winnings(map<string, int>& users, const string& current_us
     // Evaluate winner, if player won: add winnings
     if (user_won) {
         users[current_user] += user_bet;
-        IOHandler::save_users(users);
+        cout << "    Your Winnings: $" << to_string(user_bet * 2) << endl;
     }// If player lost: subtract what they bet, ensure their balance doesn't go below the minimum
     else {
         users[current_user] -= user_bet;
@@ -31,8 +33,9 @@ void CardGame::update_winnings(map<string, int>& users, const string& current_us
             users[current_user] = MIN_CASH;
         }
     }
-    cout << "    Your Winnings: $" << to_string(user_bet * 2) << endl;
-    cout << "    Total Balance: $" << users[current_user] << endl;
+    cout << "    Total Balance: $" << users[current_user] << endl << endl;
+    // Save users to file
+    IOHandler::save_users(users);
 }
 
 bool CardGame::play_again() {

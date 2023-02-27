@@ -81,10 +81,10 @@ void start_menu() {
         cout << "    Choose a game!" << endl;
         // START AT 1 because we don't want to display EXIT choice in the for loop
         for (int i = 1; i <= card_games.size(); ++i) {
-            cout << "        " << to_string(i) << " - " << card_games[i - 1]->get_game_name()
+            cout << "     " << to_string(i) << " - " << card_games[i - 1]->get_game_name()
                  << endl;
         }
-        cout << "        " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
+        cout << "     " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
 
         // Get user's input between range of valid options
         choice = InputHandler::get_int_input("Choose a game!", EXIT_CHOICE, card_games.size());

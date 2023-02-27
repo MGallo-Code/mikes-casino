@@ -1,2 +1,4 @@
-adam 60
+69 50
+adam 10
+g4b 50
 moses 620
