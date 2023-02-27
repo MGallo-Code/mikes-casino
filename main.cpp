@@ -4,7 +4,7 @@
 #include <map>
 #include "CardGames/CardGame.h"
 #include "CardGames/BlackJack.h"
-#include "CardGames/GoFish.h"
+#include "CardGames/War.h"
 #include "Cards/Card.h"
 #include "Utilities/InputHandler.h"
 #include "Utilities/IOHandler.h"
@@ -70,7 +70,7 @@ void start_menu() {
     vector<unique_ptr<CardGame>> card_games;
     // Push each game
     card_games.push_back(make_unique<BlackJack>());
-    card_games.push_back(make_unique<GoFish>());
+    card_games.push_back(make_unique<War>());
 
     int choice = -1;
     while (choice != EXIT_CHOICE) {

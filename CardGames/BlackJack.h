@@ -52,9 +52,10 @@ public:
     // - return: integer representing the score for given hand
     int calculate_score(Hand& hand);
 
-    // Checks conditions using the user's + dealer's hand,
-    // Figures out which condition is relevant, and displays game results to user
-    // Returns: True if player won
+    /* Checks conditions using the user's + dealer's hand,
+     * Figures out which condition is relevant, and displays game results to user
+     * Returns: True if player won
+     */
     bool evaluate_winner();
 };
 

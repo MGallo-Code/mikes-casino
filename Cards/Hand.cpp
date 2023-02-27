@@ -53,7 +53,12 @@ void Hand::display_hand() {
 
 void Hand::draw_cards(Hand& source, int num_cards) {
     for (int i = 0; i < num_cards; ++i) {
-        this->cards.push_back(source.pop_card());
+        // Only draw card if source still CONTAINS cards
+        if (source.get_num_cards() > 0) {
+            this->cards.push_back(source.pop_card());
+        } else {
+            cout << endl << "ERROR! Tried to draw card from empty deck" << endl << endl;
+        }
     }
 }
 
