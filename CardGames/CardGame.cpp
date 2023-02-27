@@ -6,9 +6,33 @@
 #include <sstream>
 #include "CardGame.h"
 #include "../Utilities/InputHandler.h"
+#include "../Utilities/IOHandler.h"
 
 string CardGame::get_game_name() {
     return this->game_name;
+}
+
+int CardGame::get_user_bet(map<string, int>& users, const string& current_user) {
+    cout << "=~=~=~=  Your Winnings  =~=~=~=" << endl << endl;
+    cout << "    " << current_user << ": $" << users[current_user] << endl << endl;
+    return InputHandler::get_int_input("How much would you like to bet?", 10, users[current_user]);
+}
+
+void CardGame::update_winnings(map<string, int>& users, const string& current_user, bool user_won, int user_bet) {
+    // Evaluate winner, if player won: add winnings
+    if (user_won) {
+        users[current_user] += user_bet;
+        IOHandler::save_users(users);
+    }// If player lost: subtract what they bet, ensure their balance doesn't go below the minimum
+    else {
+        users[current_user] -= user_bet;
+        if (users[current_user] < MIN_CASH) {
+            cout << "    Your balance was too low, so the casino graciously loaned you some cash!" << endl;
+            users[current_user] = MIN_CASH;
+        }
+    }
+    cout << "    Your Winnings: $" << to_string(user_bet * 2) << endl;
+    cout << "    Total Balance: $" << users[current_user] << endl;
 }
 
 bool CardGame::play_again() {

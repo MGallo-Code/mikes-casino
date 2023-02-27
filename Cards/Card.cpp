@@ -62,7 +62,7 @@ string Card::get_formatted_num() const {
     if (card_numbers.find(this->number) == card_numbers.end()) {
         return to_string(this->number);
     }
-    return card_numbers[this->number);
+    return card_numbers[this->number];
 }
 
 string Card::get_formatted_suit() const {

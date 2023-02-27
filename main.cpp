@@ -38,9 +38,9 @@ string choose_user(map<string, int>& users) {
     }
     // START AT 1 because we don't want to display EXIT choice in the for loop
     for (int i = 1; i < usernames.size(); ++i) {
-        cout << "        " << to_string(i) << " - " << usernames[i] << endl;
+        cout << "     " << to_string(i) << " - " << usernames[i] << endl;
     }
-    cout << "        " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
+    cout << "     " << to_string(EXIT_CHOICE) << " - Exit!" << endl << endl;
     // Get user's input between range of valid options
     int user_choice = InputHandler::get_int_input("Choose your user!", EXIT_CHOICE, usernames.size() - 1);
     // If user wants to create new user
@@ -76,8 +76,8 @@ void start_menu() {
     while (choice != EXIT_CHOICE) {
         // Display menu
         cout << endl << "=~=~=~=~=  Main Menu  =~=~=~=~=" << endl << endl;
-        cout << " LOGGED IN AS: " << current_user << endl;
-        cout << "  YOUR WINNINGS: $" << to_string(users[current_user]) << endl;
+        cout << " Hello, " << current_user << "!" << endl;
+        cout << "  Your Balance: $" << to_string(users[current_user]) << endl;
         cout << "    Choose a game!" << endl;
         // START AT 1 because we don't want to display EXIT choice in the for loop
         for (int i = 1; i <= card_games.size(); ++i) {

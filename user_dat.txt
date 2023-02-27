@@ -1,2 +1,2 @@
-adam 50
+adam 60
 moses 620

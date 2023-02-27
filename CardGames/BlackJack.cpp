@@ -66,6 +66,9 @@ void BlackJack::play_game(map<string, int>& users, string& current_user) {
     InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
     // Run game
     do {
+        // Get user's bet
+        int user_bet = get_user_bet(users, current_user);
+
         // Clear hands and reset deck
         this->player_hand.clear_hand();
         this->dealer_hand.clear_hand();
@@ -78,12 +81,8 @@ void BlackJack::play_game(map<string, int>& users, string& current_user) {
 
         // Play one round of turns
         complete_turn();
-        // Evaluate winner, if player won: add winnings
-        if (evaluate_winner()) {
-            users[current_user] += WIN_PRIZE;
-            IOHandler::save_users(users);
-        }
-        cout << "  YOUR WINNINGS: $" << users[current_user] << endl;
+        // Evaluate winner, display results of game
+        CardGame::update_winnings(users, current_user, evaluate_winner(), user_bet);
     }
     // Keep playing while player wants to continue
     while (play_again());
@@ -184,6 +183,6 @@ bool BlackJack::evaluate_winner() {
     else {
         cout << "ERROR! SHOULD NOT BE HERE.";
     }
-    cout << endl << "Final score: " << player_score << " (YOU) - " << dealer_score << " (DEALER)" << endl << endl << endl;
+    cout << endl << "  Final score: " << player_score << " (YOU) - " << dealer_score << " (DEALER)" << endl;
     return player_won;
 }
