@@ -49,8 +49,10 @@ std::shuffle(cards.begin(), cards.end(), std::default_random_engine(seed));
  I feel that I've earned about 70 points in this project,
 given that I've met all the project requirements (aside from testing) and worked very hard on ensuring that the project looked good.
 I feel personally that I've maintained a pretty good structure in my project, and with full comments to explain this as
-well. The user interface during runtime is very legible, and shouldn't break based on user input no matter what. I would ask for more because 
-of the large amount of work put into this project, but I know I didn't meet the requirements for a testing file.
+well. The user interface during runtime is very legible, and shouldn't break based on user input no matter what.
+ 
+I would ask for 100 points because of the large amount of work put into this project,
+but I understand I didn't meet the requirements for a testing file, so whatever grade you choose is best!
 
 **Thank you for reading this, and I hope you enjoyed my project! If you'd like, I could definitely use suggestions for
 further improvement!**
