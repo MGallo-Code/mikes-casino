@@ -4,6 +4,7 @@
 
 #include <iostream>
 #include "War.h"
+#include "../Utilities/InputHandler.h"
 
 War::War() {
     this->game_name = "War";
@@ -38,5 +39,104 @@ void War::play_game(map<string, int>& users, string& current_user) {
 }
 
 void War::complete_turn() {
+    // Create hand to hold cards for this round
+    Hand round_cards;
+    // Draw a card from each player
+    round_cards.draw_cards(player_hand, 1);
+    round_cards.draw_cards(dealer_hand, 1);
+    // Display pulled cards
+    cout << endl << "=~=~=  Dealer  =~=  ( You )  =~=~=" << endl;
+    round_cards.display_hand();
+    // If player card is bigger than dealer card
+    if (round_cards.get_cards()[1] > round_cards.get_cards()[0]) {
+        // Give both cards to player
+        player_hand.draw_cards(round_cards, 2);
+        cout << "  You won this round!" << endl;
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+    } // If cards are EQUAL, declare war
+    else if (round_cards.get_cards()[0] == round_cards.get_cards()[1]) {
+        cout << "  A WAR has been declared!" << endl;
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+        // If player wins war
+        if (declare_war()) {
+            player_hand.draw_cards(round_cards, 2);
+        } else {
+            dealer_hand.draw_cards(round_cards, 2);
+        }
+    } // If dealer card is bigger than player's
+    else {
+        // Give both cards to dealer
+        dealer_hand.draw_cards(round_cards, 2);
+        cout << "  You lost this round!" << endl;
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+    }
+}
 
+bool War::declare_war() {
+    // If a player doesn't have enough cards to play war, they lost
+    if (player_hand.get_num_cards() < WAR_CARD_AMT) {
+        cout << "  You didn't have enough cards to participate in the war, YOU LOSE THE WAR!" << endl;
+        dealer_hand.draw_cards(player_hand, player_hand.get_num_cards());
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+        return false;
+    } else if (dealer_hand.get_num_cards() < WAR_CARD_AMT) {
+        cout << "  Dealer didn't have enough cards to participate in the war, YOU WIN THE WAR!" << endl;
+        player_hand.draw_cards(dealer_hand, dealer_hand.get_num_cards());
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+        return true;
+    }
+    // Create hand to hold user + dealer cards for this round
+    Hand round_cards_player;
+    Hand round_cards_dealer;
+    // Draw a card from each player
+    round_cards_player.draw_cards(player_hand, WAR_CARD_AMT);
+    round_cards_dealer.draw_cards(dealer_hand, WAR_CARD_AMT);
+    // Display pulled cards
+    cout << endl << "=~=~=  Dealer's WAR hand  =~=~=" << endl;
+    round_cards_dealer.display_hand();
+    cout << "=~=~=  Your WAR hand  =~=~=" << endl;
+    round_cards_player.display_hand();
+    // If last player card is bigger than last dealer card
+    if (round_cards_player.get_cards()[0] > round_cards_dealer.get_cards()[0]) {
+        cout << "  YOU WIN THE WAR!" << endl;
+        // Give all cards to player
+        player_hand.draw_cards(round_cards_player, WAR_CARD_AMT);
+        player_hand.draw_cards(round_cards_dealer, WAR_CARD_AMT);
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+        return true;
+    } // If cards are EQUAL
+    else if (round_cards_player.get_cards()[WAR_CARD_AMT - 1] == round_cards_dealer.get_cards()[WAR_CARD_AMT - 1]) {
+        cout << "  Another WAR has been declared!" << endl;
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+        // If player won war
+        if (declare_war()) {
+            // Give all cards to player
+            player_hand.draw_cards(round_cards_player, WAR_CARD_AMT);
+            player_hand.draw_cards(round_cards_dealer, WAR_CARD_AMT);
+            return true;
+        } else {
+            // Give all cards to dealer
+            dealer_hand.draw_cards(round_cards_player, WAR_CARD_AMT);
+            dealer_hand.draw_cards(round_cards_dealer, WAR_CARD_AMT);
+            return false;
+        }
+    } // If dealer card is bigger than player's
+    else {
+        cout << "  YOU LOSE THE WAR!" << endl;
+        // Give all cards to dealer
+        dealer_hand.draw_cards(round_cards_player, WAR_CARD_AMT);
+        dealer_hand.draw_cards(round_cards_dealer, WAR_CARD_AMT);
+        InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
+        return false;
+    }
+}
+
+bool War::evaluate_winner() {
+    if (player_hand.get_num_cards() == 0) {
+        cout << endl << endl << "YOU WON WAR!!" << endl;
+        return true;
+    } else {
+        cout << endl << endl << "YOU LOST WAR!!" << endl;
+        return false;
+    }
 }

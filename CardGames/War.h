@@ -9,6 +9,8 @@
 
 class War : public CardGame {
 private:
+    // Number of cards to draw during a war
+    const int WAR_CARD_AMT = 4;
     Hand dealer_hand;
 public:
     // Default constructor, initializes game's name
@@ -19,8 +21,16 @@ public:
     // current_user: string representing map key to user
     void play_game(map<string, int>& users, string& current_user) override;
 
+    // Runs required functions to complete a single term,
     void complete_turn() override;
 
+    // Called when two players draw equal cards
+    bool declare_war();
+
+    /* Checks conditions using the user's + dealer's hand,
+     * Figures out which condition is relevant, and displays game results to user
+     * Returns: True if player won
+     */
     bool evaluate_winner();
 };
 

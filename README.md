@@ -3,8 +3,8 @@ Author: *Michael Gallo*
 
 ## Program Summary
 
-This program is a ASCII-based BlackJack simulator, where the user can play as many games as they want against the
-dealer. The user interface (once run), should tell the user everything that they 
+This program is a ASCII-based Casino simulator, where the user can play as many games as they want against the
+dealer in BlackJack or War. The player can also bet money and create their own user. The user interface (once run), should tell the user everything that they 
 need to know about the game.
 
 ## List of Concepts Used

@@ -88,6 +88,28 @@ bool operator <(const Card& lhCard, const Card& rhCard) {
     }
 }
 
+bool operator >(const Card& lhCard, const Card& rhCard) {
+    // If card is an Ace (number == 1), set number to 14 instead (so it's higher than a king)
+    int lhCardNum = (lhCard.number == 1) ? 14 : lhCard.number;
+    int rhCardNum = (rhCard.number == 1) ? 14 : rhCard.number;
+    // Compare number
+    if (lhCardNum > rhCardNum) {
+        return true;
+    }
+    return false;
+}
+
+bool operator ==(const Card& lhCard, const Card& rhCard) {
+    // If card is an Ace (number == 1), set number to 14 instead (so it's higher than a king)
+    int lhCardNum = (lhCard.number == 1) ? 14 : lhCard.number;
+    int rhCardNum = (rhCard.number == 1) ? 14 : rhCard.number;
+    // Compare number
+    if (lhCardNum == rhCardNum) {
+        return true;
+    }
+    return false;
+}
+
 std::ostream& operator<<(std::ostream& outs, const Card& card) {
     outs << endl << "   __________" << endl;
     outs << "   | " << left << setw(4) << card.get_formatted_num();

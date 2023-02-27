@@ -40,6 +40,13 @@ public:
     // - ORDER: 2-10->J->Q->K->A, SPADES->DIAMONDS->CLUBS->HEARTS
     friend bool operator <(const Card& lhCard, const Card& rhCard);
 
+    // Overloaded operator which allows sorting of Card vectors
+    // - ORDER: 2-10->J->Q->K->A
+    friend bool operator >(const Card& lhCard, const Card& rhCard);
+
+    // Overloaded operator which helps when comparing cards
+    friend bool operator ==(const Card& lhCard, const Card& rhCard);
+
     // Overloaded operator which allows cout printing, useful for debugging.
     friend std::ostream& operator<<(std::ostream &os, const Card &card);
 };
