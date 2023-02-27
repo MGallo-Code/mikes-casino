@@ -14,8 +14,8 @@ string CardGame::get_game_name() {
 
 int CardGame::get_user_bet(map<string, int>& users, const string& current_user) {
     cout << endl << "=~=~=~=~=~=~=~=~=  Enter Your Bet!  =~=~=~=~=~=~=~=~=" << endl << endl;
-    cout << "    If you win, will receive back the money you bet x2!" << endl;
-    cout << "      You currently have: $" << users[current_user] << endl << endl;
+    cout << "    You currently have: $" << users[current_user] << endl << endl;
+    cout << "      If you win, will receive back the money you bet x2!" << endl;
     cout << "=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=" << endl;
     return InputHandler::get_int_input("How much would you like to bet?", 10, users[current_user]);
 }

@@ -1,2 +1,2 @@
-adam 75
+adam 65
 moses 670

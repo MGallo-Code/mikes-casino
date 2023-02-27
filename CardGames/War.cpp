@@ -12,7 +12,17 @@ War::War() {
 
 void War::play_game(map<string, int>& users, string& current_user) {
     // Display rules to War
-    cout << "Rules" << endl;
+    cout << endl << "=~=~=~=~=~=~=~=~=~=  How to play  =~=~=~=~=~=~=~=~=~=" << endl << endl;
+    cout << "    The deck is initially shuffled and split between the two players." << endl;
+    cout << "    Each player takes the top card from their deck and places it face up on the table between them." << endl <<
+            "    The person with the highest-value card wins both cards, and gets to add those cards to the bottom of their deck." << endl <<
+            "    If the players draw matching cards, a war is declared! In a war, each player draws 4 total cards," << endl <<
+            "    and whoever’s first card is the highest gets to take all 4 of their opponent’s cards." << endl <<
+            "    If the cards match during a war, a second war is declared." << endl;
+    cout << endl << "    How do I win?" << endl;
+    cout << "      A player wins when the other player runs out of cards or does not have enough cards for a WAR." << endl << endl;
+    cout << "=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=~=" << endl;
+    InputHandler::get_char_input("Press enter to continue: ", vector<char>{' '});
 
     do {
         // Get player's bets
@@ -132,7 +142,7 @@ bool War::declare_war() {
 }
 
 bool War::evaluate_winner() {
-    if (player_hand.get_num_cards() == 0) {
+    if (dealer_hand.get_num_cards() == 0) {
         cout << endl << endl << "YOU WON WAR!!" << endl;
         return true;
     } else {
